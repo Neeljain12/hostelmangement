@@ -1,0 +1,732 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f6fa;
+  color: #172033;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* =========================
+   LOGIN PAGE
+========================= */
+
+.loginPage {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  background: linear-gradient(
+    135deg,
+    #eef2ff,
+    #f7f9fc
+  );
+}
+
+.loginBox,
+.roleContainer {
+  width: 100%;
+  max-width: 850px;
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  text-align: center;
+  box-shadow: 0 15px 50px rgba(20, 35, 65, 0.12);
+}
+
+.loginBox {
+  max-width: 500px;
+}
+
+.brandLogo {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #3157d5;
+  color: white;
+  font-size: 28px;
+  font-weight: bold;
+  border-radius: 16px;
+}
+
+.loginBox h1,
+.roleContainer h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.loginBox > p,
+.roleContainer > p {
+  color: #71809b;
+  font-size: 16px;
+}
+
+/* =========================
+   ROLE CARDS
+========================= */
+
+.roleGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.roleCard {
+  width: 100%;
+  min-height: 220px;
+  border: 1px solid #e1e6f0;
+  background: white;
+  padding: 30px 25px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: 0.25s;
+  text-align: center;
+}
+
+.roleCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(30, 50, 100, 0.12);
+  border-color: #3157d5;
+}
+
+.roleIcon {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.roleCard h2 {
+  font-size: 24px;
+  margin-bottom: 12px;
+  color: #172033;
+}
+
+.roleCard p {
+  color: #71809b;
+  line-height: 1.6;
+}
+
+/* =========================
+   LOGIN FORM
+========================= */
+
+.backButton {
+  border: none;
+  background: transparent;
+  color: #3157d5;
+  cursor: pointer;
+  float: left;
+  margin-bottom: 20px;
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+  text-align: left;
+  margin-top: 25px;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: #3d4b63;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #dbe1eb;
+  border-radius: 9px;
+  padding: 13px;
+  outline: none;
+  background: white;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #3157d5;
+}
+
+.primaryButton {
+  width: 100%;
+  border: none;
+  border-radius: 9px;
+  padding: 14px;
+  background: #3157d5;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.primaryButton:hover {
+  background: #2548bb;
+}
+
+.credentials {
+  background: #f1f4ff;
+  border-radius: 10px;
+  padding: 15px;
+  font-size: 13px;
+  color: #4d5d78;
+}
+
+.credentials p {
+  margin: 7px 0;
+}
+
+code {
+  background: white;
+  padding: 3px 6px;
+  border-radius: 4px;
+  color: #3157d5;
+}
+
+/* =========================
+   MAIN PORTAL
+========================= */
+
+.portal {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 260px;
+  min-height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  background: #111a2c;
+  color: white;
+  padding: 22px 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebarBrand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #29344b;
+}
+
+.sidebarLogo {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #3157d5;
+  border-radius: 11px;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.sidebarBrand b {
+  display: block;
+}
+
+.sidebarBrand span {
+  color: #9ca8bf;
+  font-size: 11px;
+}
+
+nav {
+  display: grid;
+  gap: 6px;
+  margin-top: 22px;
+}
+
+nav button {
+  border: none;
+  background: transparent;
+  color: #aeb8ca;
+  text-align: left;
+  padding: 13px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+nav button:hover,
+nav button.selected {
+  background: #253658;
+  color: white;
+}
+
+nav button span {
+  margin-right: 10px;
+}
+
+.sidebarBottom {
+  margin-top: auto;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #1d2940;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #3157d5;
+}
+
+.logoutButton {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #35425c;
+  border-radius: 8px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+.mainContent {
+  width: calc(100% - 260px);
+  margin-left: 260px;
+  min-height: 100vh;
+}
+
+.content {
+  max-width: 1400px;
+  margin: auto;
+  padding: 35px;
+}
+
+.pageHeader {
+  margin-bottom: 25px;
+}
+
+.pageHeader h1 {
+  margin-bottom: 8px;
+  font-size: 28px;
+}
+
+.pageHeader p {
+  color: #71809b;
+}
+
+/* =========================
+   STATISTICS
+========================= */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.statCard,
+.panel,
+.requestCard,
+.qrCard {
+  background: white;
+  border: 1px solid #e6eaf1;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(20, 35, 65, 0.04);
+}
+
+.statCard {
+  padding: 20px;
+}
+
+.statIcon {
+  font-size: 25px;
+}
+
+.statCard p {
+  color: #7b879c;
+  margin: 10px 0 5px;
+}
+
+.statCard h2 {
+  font-size: 30px;
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.panel {
+  padding: 22px;
+}
+
+.panel h2 {
+  margin-bottom: 15px;
+}
+
+.actionButton {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-top: 12px;
+  padding: 16px;
+  border: 1px solid #e0e6f0;
+  border-radius: 10px;
+  background: white;
+  cursor: pointer;
+  color: #273552;
+}
+
+.rule {
+  border-bottom: 1px solid #edf0f4;
+  padding: 12px 0;
+}
+
+.rule p {
+  color: #71809b;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+/* =========================
+   FORMS
+========================= */
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.timeNotice {
+  background: #fff7e5;
+  color: #946300;
+  padding: 13px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 14px;
+  text-align: left;
+  border-bottom: 1px solid #edf0f4;
+  font-size: 13px;
+}
+
+th {
+  color: #758198;
+}
+
+/* =========================
+   STATUS
+========================= */
+
+.status {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.status.pending {
+  background: #fff4d6;
+  color: #9c6900;
+}
+
+.status.approved {
+  background: #e7f8ef;
+  color: #167a48;
+}
+
+.status.rejected {
+  background: #ffe9e9;
+  color: #b72e2e;
+}
+
+/* =========================
+   REQUESTS
+========================= */
+
+.requestList {
+  display: grid;
+  gap: 18px;
+}
+
+.requestCard {
+  padding: 22px;
+}
+
+.requestTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.requestTop h2 {
+  margin-bottom: 5px;
+}
+
+.requestTop p {
+  color: #748199;
+}
+
+.requestInfo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 18px;
+}
+
+.requestInfo div {
+  background: #f7f8fb;
+  padding: 13px;
+  border-radius: 9px;
+}
+
+.requestInfo span {
+  display: block;
+  color: #77839a;
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+
+.reasonBox {
+  margin-top: 16px;
+  background: #f7f8fb;
+  padding: 14px;
+  border-radius: 9px;
+}
+
+.reasonBox p {
+  color: #66738a;
+  margin-top: 7px;
+}
+
+.managerActions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.approveButton,
+.rejectButton {
+  border: none;
+  padding: 11px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.approveButton {
+  background: #1c9b5f;
+  color: white;
+}
+
+.rejectButton {
+  background: #e74a4a;
+  color: white;
+}
+
+/* =========================
+   QR
+========================= */
+
+.qrGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.qrCard {
+  text-align: center;
+  padding: 25px;
+}
+
+.qrHeader {
+  font-weight: bold;
+  color: #3157d5;
+  margin-bottom: 10px;
+}
+
+.qrCard h2 {
+  margin-bottom: 20px;
+}
+
+.qrDetails {
+  text-align: left;
+  margin-top: 20px;
+}
+
+.qrDetails p {
+  border-bottom: 1px solid #edf0f4;
+  padding-bottom: 8px;
+  font-size: 13px;
+}
+
+.approvedLabel {
+  margin-top: 18px;
+  padding: 11px;
+  background: #e8f8ef;
+  color: #147a47;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 8px;
+}
+
+.emptyQR {
+  text-align: center;
+  padding: 60px 25px;
+}
+
+.emptyIcon {
+  font-size: 50px;
+}
+
+.requestPreview {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 0;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.requestPreview p {
+  margin-top: 5px;
+  color: #748199;
+  font-size: 13px;
+}
+
+.empty {
+  text-align: center;
+  color: #8490a5;
+  padding: 30px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 900px) {
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .requestInfo {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+@media (max-width: 760px) {
+
+  .sidebar {
+    width: 70px;
+    padding: 15px 8px;
+  }
+
+  .sidebarBrand div:last-child {
+    display: none;
+  }
+
+  nav button {
+    font-size: 0;
+    text-align: center;
+  }
+
+  nav button span {
+    font-size: 18px;
+    margin: 0;
+  }
+
+  .userInfo b {
+    display: none;
+  }
+
+  .logoutButton {
+    font-size: 0;
+  }
+
+  .logoutButton::after {
+    content: "↪";
+    font-size: 18px;
+  }
+
+  .mainContent {
+    width: calc(100% - 70px);
+    margin-left: 70px;
+  }
+
+  .content {
+    padding: 20px;
+  }
+
+  .stats,
+  .grid2,
+  .formGrid,
+  .requestInfo,
+  .roleGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .roleContainer {
+    padding: 25px;
+  }
+
+}
